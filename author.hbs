@@ -1,0 +1,59 @@
+{{!< default}}
+
+<main class="gh-main gh-outer">
+    {{#author}}
+        <section class="gh-article gh-inner">
+            <header class="gh-article-header">
+                {{#if profile_image}}
+                    <img class="gh-author-image" src="{{img_url profile_image size="s"}}" alt="" aria-hidden="true" role="presentation">
+                {{/if}}
+                <h1 class="gh-article-title" style="color: var(--color-primary-text);">{{name}}</h1>
+                {{#if bio}}
+                    <p class="gh-article-excerpt">{{bio}}</p>
+                {{/if}}
+            </header>
+            <footer class="gh-author-meta">
+                {{#if location}}
+                    <div class="gh-author-location">{{location}}</div>
+                {{/if}}
+                <div class="gh-author-social">
+                    {{#if website}}
+                        <a class="gh-author-social-link" href="{{website}}" target="_blank" rel="noopener" aria-label="Visit my website">{{website}}</a>
+                    {{/if}}
+                    {{#if twitter}}
+                        <a class="gh-author-social-link" href="{{social_url type="twitter"}}" target="_blank" rel="noopener" aria-label="Follow me on Twitter">{{> "icons/twitter"}}</a>
+                    {{/if}}
+                    {{#if facebook}}
+                        <a class="gh-author-social-link" href="{{social_url type="facebook"}}" target="_blank" rel="noopener" aria-label="Follow me on Facebook">{{> "icons/facebook"}}</a>
+                    {{/if}}
+                    {{#if linkedin}}
+                        <a class="gh-author-social-link" href="{{social_url type="linkedin"}}" target="_blank" rel="noopener" aria-label="Follow me on LinkedIn">{{> "icons/linkedin"}}</a>
+                    {{/if}}
+                    {{#if bluesky}}
+                        <a class="gh-author-social-link" href="{{social_url type="bluesky"}}" target="_blank" rel="noopener" aria-label="Follow me on Bluesky">{{> "icons/bluesky"}}</a>
+                    {{/if}}
+                    {{#if threads}}
+                        <a class="gh-author-social-link" href="{{social_url type="threads"}}" target="_blank" rel="noopener" aria-label="Follow me on Threads">{{> "icons/threads"}}</a>
+                    {{/if}}
+                    {{#if mastodon}}
+                        <a class="gh-author-social-link" href="{{social_url type="mastodon"}}" target="_blank" rel="noopener" aria-label="Follow me on Mastodon">{{> "icons/mastodon"}}</a>
+                    {{/if}}
+                    {{#if tiktok}}
+                        <a class="gh-author-social-link" href="{{social_url type="tiktok"}}" target="_blank" rel="noopener" aria-label="Follow me on TikTok">{{> "icons/tiktok"}}</a>
+                    {{/if}}
+                    {{#if youtube}}
+                        <a class="gh-author-social-link" href="{{social_url type="youtube"}}" target="_blank" rel="noopener" aria-label="Follow me on YouTube">{{> "icons/youtube"}}</a>
+                    {{/if}}
+                    {{#if instagram}}
+                        <a class="gh-author-social-link" href="{{social_url type="instagram"}}" target="_blank" rel="noopener" aria-label="Follow me on Instagram">{{> "icons/instagram"}}</a>
+                    {{/if}}
+                </div>
+            </footer>
+        </section>
+    {{/author}}
+    <div class="gh-feed{{#match @custom.header_section_layout "!=" "Large background"}} gh-inner{{/match}}">
+        {{#foreach posts}}
+            {{> "loop"}}
+        {{/foreach}}
+    </div>
+</main>
